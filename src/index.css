@@ -1,0 +1,76 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Custom transitions and scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #475569;
+}
+
+/* Print Media Query rules */
+@media print {
+  /* Hide all elements on body by default */
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  
+  body > * {
+    display: none !important;
+    visibility: hidden !important;
+  }
+  
+  /* Selectively make only printable degree container and descendants visible */
+  #printable-degree {
+    display: flex !important;
+    visibility: visible !important;
+    position: fixed !important;
+    left: 5% !important;
+    right: 5% !important;
+    top: 10% !important;
+    width: 90% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    border: 6px double #d97706 !important;
+    background: #fdfbeb !important;
+    color: #1e293b !important;
+    box-shadow: none !important;
+    transform: none !important;
+    page-break-inside: avoid;
+  }
+
+  #printable-degree * {
+    visibility: visible !important;
+    color: #1e293b !important;
+  }
+
+  #printable-degree .dark\:bg-amber-950\/20, 
+  #printable-degree .bg-slate-950, 
+  #printable-degree .bg-slate-50 {
+    background: #fafafa !important;
+    color: #111827 !important;
+  }
+
+  @page {
+    size: landscape;
+    margin: 0.5cm;
+  }
+}

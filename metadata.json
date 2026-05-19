@@ -1,0 +1,6 @@
+{
+  "name": "EDIFY",
+  "description": "Plateforme d'e-learning complète, immersive et interactive avec Tuteur IA Socratique, bac à sable informatique et certificats PDF.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
